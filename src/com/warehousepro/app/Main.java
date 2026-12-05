@@ -1,6 +1,7 @@
 package com.warehousepro.app;
 
 import com.warehousepro.model.Product;
+import com.warehousepro.enums.PaymentMethod;
 import com.warehousepro.repository.CustomerRepository;
 import com.warehousepro.repository.InventoryRepository;
 import com.warehousepro.repository.OrderRepository;
@@ -16,6 +17,7 @@ import com.warehousepro.service.StockMonitor;
 import com.warehousepro.ui.ConsoleInput;
 import com.warehousepro.ui.ConsoleMenu;
 import com.warehousepro.util.OrderNumberGenerator;
+import java.util.Map;
 import java.util.Scanner;
 
 /**
@@ -69,7 +71,30 @@ public final class Main {
         ShelfMap shelves = new ShelfMap();
 
         DataSeeder.seed(inventory, customers, shelves);
+// Create sample orders automatically
+        processor.submitOrder(
+                "CUS-001",
+                Map.of("ELE-0001", 1, "STD-0001", 2),
+                PaymentMethod.CASH
+        );
 
+        processor.submitOrder(
+                "CUS-002",
+                Map.of("ELE-0002", 1, "STD-0003", 2),
+                PaymentMethod.CASH
+        );
+
+        processor.submitOrder(
+                "CUS-003",
+                Map.of("ELE-0003", 2, "STD-0002", 1),
+                PaymentMethod.CASH
+        );
+
+        processor.submitOrder(
+                "CUS-004",
+                Map.of("STD-0004", 3, "STD-0001", 5),
+                PaymentMethod.CASH
+        );
         Scanner scanner = new Scanner(System.in);
         ConsoleInput input = new ConsoleInput(scanner);
         ConsoleMenu menu = new ConsoleMenu(
